@@ -9,7 +9,7 @@ export const InputSearchbar: React.FC<{
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
         <input
             type="text"
-            placeholder="Search..."
+            placeholder="Cerca..."
             value={value}
             onChange={(e) => onChange(e.target.value)}
             className="w-full bg-slate-800 border border-slate-700 text-white rounded-full py-2.5 pl-10 pr-4 focus:outline-none focus:border-blue-500 transition-colors shadow-inner"

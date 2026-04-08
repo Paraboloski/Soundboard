@@ -53,12 +53,12 @@ const MenuFormContent: React.FC<MenuFormContentProps> = ({ sound, isOpen, onClos
             onChange={(e) => setLoop(e.target.checked)}
             className="w-5 h-5 rounded border-slate-600 bg-slate-700 text-blue-500 focus:ring-blue-500"
           />
-          <span className="text-slate-200 font-medium">Loop Playback</span>
+          <span className="text-slate-200 font-medium">Loop</span>
         </label>
 
         <div className="flex justify-end gap-3 mt-6">
-          <Button variant="ghost" onClick={onClose}>Cancel</Button>
-          <Button variant="primary" onClick={handleSave}>Save</Button>
+          <Button variant="ghost" onClick={onClose}>Annulla</Button>
+          <Button variant="primary" onClick={handleSave}>Salva</Button>
         </div>
       </div>
     </Overlay>

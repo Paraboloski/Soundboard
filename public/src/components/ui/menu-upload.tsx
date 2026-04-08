@@ -22,10 +22,10 @@ export const MenuUpload: React.FC<MenuUploadProps> = ({ isOpen, onClose, onUploa
                 await onUpload(extracted);
                 onClose();
             } else {
-                alert("No valid .mp3 files found.");
+                alert("Nessun file valido.");
             }
         } catch (e) {
-            alert("Error processing files.");
+            alert("Errore nel processare i file.");
             console.error(e);
         } finally {
             setIsProcessing(false);
@@ -39,7 +39,7 @@ export const MenuUpload: React.FC<MenuUploadProps> = ({ isOpen, onClose, onUploa
     }, [handleFiles]);
 
     return (
-        <Overlay isOpen={isOpen} onClose={onClose} title="Upload Sounds">
+        <Overlay isOpen={isOpen} onClose={onClose} title="Carica nuovo suono">
             <div
                 onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
                 onDragLeave={() => setIsDragging(false)}
@@ -50,15 +50,15 @@ export const MenuUpload: React.FC<MenuUploadProps> = ({ isOpen, onClose, onUploa
                 {isProcessing ? (
                     <div className="flex flex-col items-center gap-4 text-slate-300">
                         <Loader2 className="animate-spin text-blue-500" size={48} />
-                        <p>Processing files...</p>
+                        <p>Processando...</p>
                     </div>
                 ) : (
                     <div className="flex flex-col items-center gap-4 text-slate-300">
                         <UploadCloud size={48} className={isDragging ? 'text-blue-500' : 'text-slate-400'} />
-                        <p className="font-medium">Allowed '.mp3' or '.zip' files</p>
+                        <p className="font-medium">Permessi file '.mp3' o cartelle '.zip'</p>
                         <label>
                             <Button variant="secondary" onClick={() => document.getElementById('fileUpload')?.click()}>
-                                Browse Files
+                                Cerca file
                             </Button>
                             <input
                                 id="fileUpload"
